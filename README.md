@@ -1,6 +1,6 @@
 # ConcordiaEvents
 
-A lightweight, dependency-free local review hub for **pre-supplied synthetic, sanitized** event exports from Praetor Cloud, Argus Intelligence, and Aegis Ledger. It accepts JSON arrays conforming to the shared v1 contract and produces deterministic JSON and an accessible static HTML review dashboard.
+A local event review tool for supplied synthetic exports from PraetorCloud, ARGUS Intelligence and AegisLedger. Validates the shared v1 JSON contract, deduplicates records, groups reviewer-selected cases and generates deterministic JSON or HTML reports. No runtime dependencies.
 
 ## Quick start
 
