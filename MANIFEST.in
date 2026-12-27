@@ -1,0 +1,4 @@
+include test_concordia.py
+recursive-include schema *.json
+recursive-include examples *.json
+recursive-include fixtures *.json
