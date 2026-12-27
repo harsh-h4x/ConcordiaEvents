@@ -47,7 +47,10 @@ def _timestamp(value):
     if not isinstance(value,str) or not UTC_TIME.fullmatch(value):
         raise ValidationError("invalid UTC timestamp")
     try:
-        return dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+        base = value[:-1] if value.endswith("Z") else value[:-6]
+        seconds, separator, fraction = base.partition(".")
+        normalized = seconds + "." + fraction.ljust(6,"0") + "+00:00"
+        return dt.datetime.fromisoformat(normalized)
     except ValueError as exc:
         raise ValidationError("invalid UTC timestamp") from exc
 

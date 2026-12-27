@@ -55,6 +55,10 @@ class Test(unittest.TestCase):
  def test_canonical_offset_and_dotted_type(self):
   e=self.setup_event(event_id="argus-"+"a"*64,evidence_refs=["argus-evidence-"+"b"*64],event_type="fixture.observed",observed_at="2026-12-27T03:00:00+00:00")
   self.assertEqual(validate_event(e)["observed_at"],"2026-12-27T03:00:00.000000Z")
+ def test_fraction_lengths(self):
+  for digits in ["1","12","123","1234","12345","123456"]:
+   e=self.setup_event(observed_at="2026-12-27T03:00:00."+digits+"+00:00")
+   self.assertEqual(validate_event(e)["observed_at"],"2026-12-27T03:00:00."+digits.ljust(6,"0")+"Z")
  def test_wrong_envelope_source(self):
   document={k:None for k in PRAETOR_FIELDS};document.update(schema_version="1",events=[self.setup_event(source="argus-intelligence")])
   with self.assertRaises(ValidationError):review_events([document])
