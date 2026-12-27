@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "demo-review",
+    "members": [
+      {
+        "source": "praetor-cloud",
+        "event_id": "cloud-review-01"
+      },
+      {
+        "source": "argus-intelligence",
+        "event_id": "intel-review-01"
+      },
+      {
+        "source": "aegis-ledger",
+        "event_id": "ledger-review-01"
+      }
+    ]
+  }
+]

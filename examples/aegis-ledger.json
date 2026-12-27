@@ -1,0 +1,14 @@
+[
+  {
+    "schema_version": "1",
+    "source": "aegis-ledger",
+    "event_id": "ledger-review-01",
+    "observed_at": "2026-12-27T10:05:00Z",
+    "event_type": "record-verified",
+    "severity": "low",
+    "summary": "Synthetic local evidence receipt integrity check recorded.",
+    "evidence_refs": [
+      "demo-ledger"
+    ]
+  }
+]

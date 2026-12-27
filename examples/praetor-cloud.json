@@ -1,0 +1,14 @@
+[
+  {
+    "schema_version": "1",
+    "source": "praetor-cloud",
+    "event_id": "cloud-review-01",
+    "observed_at": "2026-12-27T10:00:00Z",
+    "event_type": "configuration-reviewed",
+    "severity": "medium",
+    "summary": "Synthetic configuration review requires owner attention.",
+    "evidence_refs": [
+      "demo-cloud"
+    ]
+  }
+]

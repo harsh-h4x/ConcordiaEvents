@@ -1,0 +1,14 @@
+[
+  {
+    "schema_version": "1",
+    "source": "argus-intelligence",
+    "event_id": "intel-review-01",
+    "observed_at": "2026-12-27T10:03:00Z",
+    "event_type": "evidence-noted",
+    "severity": "info",
+    "summary": "Fictional public report summarized; confidence not established.",
+    "evidence_refs": [
+      "demo-intel"
+    ]
+  }
+]
