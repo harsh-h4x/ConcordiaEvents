@@ -29,10 +29,11 @@
     },
     "observed_at": {
       "type": "string",
-      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,6})?Z$"
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,6})?(?:Z|\\+00:00)$"
     },
     "event_type": {
-      "$ref": "#/$defs/token"
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,95}$"
     },
     "severity": {
       "enum": [
@@ -60,7 +61,7 @@
   "$defs": {
     "token": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,95}$"
     }
   }
 }

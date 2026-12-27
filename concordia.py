@@ -3,15 +3,17 @@ from __future__ import annotations
 import json
 import re
 import datetime as dt
-from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
 SOURCES = frozenset({"praetor-cloud", "argus-intelligence", "aegis-ledger"})
 SEVERITIES = ("info","low","medium","high")
 FIELDS = {"schema_version","source","event_id","observed_at","event_type","severity","summary","evidence_refs"}
-TOKEN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
-UTC_TIME = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z$")
+TOKEN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,95}$")
+UTC_TIME = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)$")
+EVENT_TYPE = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,95}$")
+PRAETOR_FIELDS = {"schema_version","previous_sha256","current_sha256","observed_at","count","drift","policy_review_count","cost_estimate","findings","events","review_required","report_sha256"}
+AEGIS_FIELDS = {"schema_version","fictional","input_sha256","transactions","events","audit"}
 MAX_BYTES = 2_000_000
 MAX_EVENTS = 1000
 
@@ -45,7 +47,7 @@ def _timestamp(value):
     if not isinstance(value,str) or not UTC_TIME.fullmatch(value):
         raise ValidationError("invalid UTC timestamp")
     try:
-        return dt.datetime.fromisoformat(value[:-1]+"+00:00")
+        return dt.datetime.fromisoformat(value.replace("Z","+00:00"))
     except ValueError as exc:
         raise ValidationError("invalid UTC timestamp") from exc
 
@@ -54,7 +56,7 @@ def validate_event(event):
         raise ValidationError("unexpected event fields")
     if event["schema_version"]!="1" or not isinstance(event["source"],str) or event["source"] not in SOURCES:
         raise ValidationError("unsupported schema version or source")
-    if not _token(event["event_id"]) or not _token(event["event_type"]):
+    if not _token(event["event_id"]) or not isinstance(event["event_type"],str) or EVENT_TYPE.fullmatch(event["event_type"]) is None:
         raise ValidationError("invalid event identifier or type")
     ts = _timestamp(event["observed_at"])
     if not isinstance(event["severity"],str) or event["severity"] not in SEVERITIES:
@@ -68,6 +70,23 @@ def validate_event(event):
     return {**event,"observed_at":ts.isoformat(timespec="microseconds").replace("+00:00","Z"),
             "evidence_refs":sorted(refs)}
 
+def extract_events(document):
+    """Accept only known reviewed JSON envelope shapes; ignore non-event fields."""
+    if isinstance(document,list):
+        return document
+    if not isinstance(document,dict) or document.get("schema_version")!="1":
+        raise ValidationError("unsupported document envelope")
+    if set(document)==PRAETOR_FIELDS:
+        source="praetor-cloud"
+    elif set(document)==AEGIS_FIELDS and document.get("fictional") is True:
+        source="aegis-ledger"
+    else:
+        raise ValidationError("unsupported document envelope")
+    events=document["events"]
+    if not isinstance(events,list) or not all(isinstance(x,dict) and x.get("source")==source for x in events):
+        raise ValidationError("invalid envelope event source")
+    return events
+
 def review_events(documents):
     """Validate, normalize, deduplicate, then sort explicit pre-supplied documents."""
     if not isinstance(documents,list) or not 1<=len(documents)<=16:
@@ -75,8 +94,7 @@ def review_events(documents):
     count=0
     index={}
     for document in documents:
-        if not isinstance(document,list):
-            raise ValidationError("expected event array")
+        document=extract_events(document)
         count+=len(document)
         if count>MAX_EVENTS:
             raise ValidationError("event limit exceeded")

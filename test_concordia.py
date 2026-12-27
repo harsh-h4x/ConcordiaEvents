@@ -1,5 +1,8 @@
 import unittest
-from concordia import ValidationError, validate_event, review_events, report, render_html, parse_json
+import json
+from pathlib import Path
+from concordia import ValidationError, validate_event, review_events, report, render_html, parse_json, PRAETOR_FIELDS, AEGIS_FIELDS
+PRODUCER_DOCS=[parse_json((Path(__file__).parent/'fixtures'/name).read_bytes()) for name in ('praetor-report.json','argus-events.json','aegis-reviewed.json')]
 import unittest,json
 class Test(unittest.TestCase):
  def setup_event(self,**extra):
@@ -10,7 +13,7 @@ class Test(unittest.TestCase):
  def test_conflict(self):
   with self.assertRaises(ValidationError):review_events([[self.setup_event(),self.setup_event(summary="different")]])
  def test_invalid_time(self):
-  for v in ["2026-12-27T03:00:00+00:00","2026-02-30T03:00:00Z","2026-12-27T99:00:00Z",None]:
+  for v in ["2026-12-27T03:00:00+01:00","2026-02-30T03:00:00Z","2026-12-27T99:00:00Z",None]:
    with self.assertRaises(ValidationError):validate_event(self.setup_event(observed_at=v))
  def test_invalid_source(self):
   with self.assertRaises(ValidationError):validate_event(self.setup_event(source=[]))
@@ -49,5 +52,21 @@ class Test(unittest.TestCase):
  def test_id(self):
   for v in ["","UPPER","path/a",1,None]:
    with self.assertRaises(ValidationError):validate_event(self.setup_event(event_id=v))
+ def test_canonical_offset_and_dotted_type(self):
+  e=self.setup_event(event_id="argus-"+"a"*64,evidence_refs=["argus-evidence-"+"b"*64],event_type="fixture.observed",observed_at="2026-12-27T03:00:00+00:00")
+  self.assertEqual(validate_event(e)["observed_at"],"2026-12-27T03:00:00.000000Z")
+ def test_wrong_envelope_source(self):
+  document={k:None for k in PRAETOR_FIELDS};document.update(schema_version="1",events=[self.setup_event(source="argus-intelligence")])
+  with self.assertRaises(ValidationError):review_events([document])
+ def test_fictional_gate(self):
+  document={k:None for k in AEGIS_FIELDS};document.update(schema_version="1",fictional=False,events=[self.setup_event(source="aegis-ledger")])
+  with self.assertRaises(ValidationError):review_events([document])
+ def test_three_producer_acceptance(self):
+  result=report(review_events(PRODUCER_DOCS))
+  self.assertEqual(result["total_events"],16)
+  self.assertEqual(result["by_source"],{"aegis-ledger":5,"argus-intelligence":1,"praetor-cloud":10})
+  self.assertEqual(result["ungrouped_count"],16)
+  self.assertEqual(len(review_events(PRODUCER_DOCS+PRODUCER_DOCS)),16)
+  self.assertIn("Summary: 16 events",render_html(result))
 
 if __name__=='__main__': unittest.main()

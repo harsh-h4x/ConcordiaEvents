@@ -1,0 +1,188 @@
+{
+  "schema_version": "1",
+  "fictional": true,
+  "input_sha256": "99ef7f65d124b8eb24f25aa0fe7e39d1910158e586d0c6a63d9607d488a795e9",
+  "transactions": [
+    {
+      "id": "fictional-tx-a",
+      "chain": "fixture-alpha",
+      "sender": "fictional-wallet-amber",
+      "recipient": "fictional-wallet-slate",
+      "units": 12,
+      "observed_at": "2026-01-01T12:00:00Z"
+    },
+    {
+      "id": "fictional-tx-b",
+      "chain": "fixture-alpha",
+      "sender": "fictional-wallet-amber",
+      "recipient": "fictional-wallet-amber",
+      "units": 4,
+      "observed_at": "2026-01-01T12:05:00Z"
+    },
+    {
+      "id": "fictional-tx-c",
+      "chain": "fixture-beta",
+      "sender": "fictional-wallet-jade",
+      "recipient": "fictional-wallet-coral",
+      "units": 999,
+      "observed_at": "2026-01-01T12:10:00Z"
+    },
+    {
+      "id": "fictional-tx-d",
+      "chain": "fixture-gamma",
+      "sender": "fictional-wallet-coral",
+      "recipient": "fictional-wallet-slate",
+      "units": 42,
+      "observed_at": "2026-01-01T12:15:00Z"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "aegis-905877762a5030d6be1413a3b2bff0fd",
+      "schema_version": "1",
+      "source": "aegis-ledger",
+      "observed_at": "2026-01-01T12:00:00Z",
+      "event_type": "fixture.observed",
+      "severity": "info",
+      "summary": "Fictional transaction recorded; no exercise marker.",
+      "evidence_refs": [
+        "fictional-tx-a"
+      ]
+    },
+    {
+      "event_id": "aegis-74525ddd0066c1818a273f42ca11bb55",
+      "schema_version": "1",
+      "source": "aegis-ledger",
+      "observed_at": "2026-01-01T12:05:00Z",
+      "event_type": "fixture.self-transfer",
+      "severity": "low",
+      "summary": "Fictional sender and recipient are identical; review data quality.",
+      "evidence_refs": [
+        "fictional-tx-b"
+      ]
+    },
+    {
+      "event_id": "aegis-e29dbbfa5270096f8564dd0381c7b941",
+      "schema_version": "1",
+      "source": "aegis-ledger",
+      "observed_at": "2026-01-01T12:10:00Z",
+      "event_type": "fixture.marker-value",
+      "severity": "medium",
+      "summary": "Synthetic exercise marker value; ask reviewer to inspect fixture context.",
+      "evidence_refs": [
+        "fictional-tx-c"
+      ]
+    },
+    {
+      "event_id": "aegis-515fa4b15588ed4ec32f70622990312f",
+      "schema_version": "1",
+      "source": "aegis-ledger",
+      "observed_at": "2026-01-01T12:15:00Z",
+      "event_type": "fixture.observed",
+      "severity": "info",
+      "summary": "Fictional transaction recorded; no exercise marker.",
+      "evidence_refs": [
+        "fictional-tx-d"
+      ]
+    },
+    {
+      "event_id": "aegis-9f8a804e64a7832683682c493e0d6338",
+      "schema_version": "1",
+      "source": "aegis-ledger",
+      "observed_at": "2026-01-01T13:00:00Z",
+      "event_type": "fixture.review",
+      "severity": "info",
+      "summary": "Human training disposition recorded. Analyst disposition: context-needed",
+      "evidence_refs": [
+        "fictional-tx-c"
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "index": 1,
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event": {
+        "event_id": "aegis-905877762a5030d6be1413a3b2bff0fd",
+        "schema_version": "1",
+        "source": "aegis-ledger",
+        "observed_at": "2026-01-01T12:00:00Z",
+        "event_type": "fixture.observed",
+        "severity": "info",
+        "summary": "Fictional transaction recorded; no exercise marker.",
+        "evidence_refs": [
+          "fictional-tx-a"
+        ]
+      },
+      "sha256": "cec97550cbc6728b4f4f32393f5f29ecca95434d8423c3f21d0e573120d6eea6"
+    },
+    {
+      "index": 2,
+      "previous_sha256": "cec97550cbc6728b4f4f32393f5f29ecca95434d8423c3f21d0e573120d6eea6",
+      "event": {
+        "event_id": "aegis-74525ddd0066c1818a273f42ca11bb55",
+        "schema_version": "1",
+        "source": "aegis-ledger",
+        "observed_at": "2026-01-01T12:05:00Z",
+        "event_type": "fixture.self-transfer",
+        "severity": "low",
+        "summary": "Fictional sender and recipient are identical; review data quality.",
+        "evidence_refs": [
+          "fictional-tx-b"
+        ]
+      },
+      "sha256": "7f05f6c4c7b7727d3c04fb1c4e5517608379ef0cc9d8b5ba5f34a2dfc93d7fbf"
+    },
+    {
+      "index": 3,
+      "previous_sha256": "7f05f6c4c7b7727d3c04fb1c4e5517608379ef0cc9d8b5ba5f34a2dfc93d7fbf",
+      "event": {
+        "event_id": "aegis-e29dbbfa5270096f8564dd0381c7b941",
+        "schema_version": "1",
+        "source": "aegis-ledger",
+        "observed_at": "2026-01-01T12:10:00Z",
+        "event_type": "fixture.marker-value",
+        "severity": "medium",
+        "summary": "Synthetic exercise marker value; ask reviewer to inspect fixture context.",
+        "evidence_refs": [
+          "fictional-tx-c"
+        ]
+      },
+      "sha256": "71dd311be817a58d02d5922ad98e9f9377daf7c791d5f24eafd361c629f0b806"
+    },
+    {
+      "index": 4,
+      "previous_sha256": "71dd311be817a58d02d5922ad98e9f9377daf7c791d5f24eafd361c629f0b806",
+      "event": {
+        "event_id": "aegis-515fa4b15588ed4ec32f70622990312f",
+        "schema_version": "1",
+        "source": "aegis-ledger",
+        "observed_at": "2026-01-01T12:15:00Z",
+        "event_type": "fixture.observed",
+        "severity": "info",
+        "summary": "Fictional transaction recorded; no exercise marker.",
+        "evidence_refs": [
+          "fictional-tx-d"
+        ]
+      },
+      "sha256": "28dcf25c5e8de1fa09fcd60f841948b2c9f93de788f46a283d08df16bfbb1178"
+    },
+    {
+      "index": 5,
+      "previous_sha256": "28dcf25c5e8de1fa09fcd60f841948b2c9f93de788f46a283d08df16bfbb1178",
+      "event": {
+        "event_id": "aegis-9f8a804e64a7832683682c493e0d6338",
+        "schema_version": "1",
+        "source": "aegis-ledger",
+        "observed_at": "2026-01-01T13:00:00Z",
+        "event_type": "fixture.review",
+        "severity": "info",
+        "summary": "Human training disposition recorded. Analyst disposition: context-needed",
+        "evidence_refs": [
+          "fictional-tx-c"
+        ]
+      },
+      "sha256": "758ee2581d5fb14bf9e17925058f3bf258aa7a26df8284a953d5e4cf2635089a"
+    }
+  ]
+}

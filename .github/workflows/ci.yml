@@ -18,3 +18,4 @@ jobs:
       - run: python -m unittest -v
       - run: python concordia.py examples/praetor-cloud.json examples/argus-intelligence.json examples/aegis-ledger.json --cases examples/cases.json
       - run: python concordia.py examples/praetor-cloud.json examples/argus-intelligence.json examples/aegis-ledger.json --cases examples/cases.json --format html
+      - run: python concordia.py fixtures/praetor-report.json fixtures/argus-events.json fixtures/aegis-reviewed.json --format html
